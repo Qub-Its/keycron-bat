@@ -7,6 +7,8 @@ final class BatteryMonitor: ObservableObject {
         case level(Int)
         case disconnected
         case needsPermission
+        /// Keyboard is connected but its battery report could not be read.
+        case readFailed
     }
 
     @Published private(set) var state: State = .disconnected
@@ -55,8 +57,10 @@ final class BatteryMonitor: ObservableObject {
             }
         case .notPermitted:
             state = .needsPermission
-        case .noDevice, .failed:
+        case .noDevice:
             state = .disconnected
+        case .failed:
+            state = .readFailed
         }
     }
 }

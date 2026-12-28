@@ -31,6 +31,7 @@ struct MenuBarLabel: View {
         case .level(let level): "\(level)%"
         case .disconnected: "—"
         case .needsPermission: "!"
+        case .readFailed: "?"
         }
     }
 }
@@ -71,6 +72,7 @@ struct MenuContent: View {
         case .level(let level): "\(level)%"
         case .disconnected: "disconnected"
         case .needsPermission: "needs permission"
+        case .readFailed: "read failed"
         }
     }
 
@@ -79,6 +81,7 @@ struct MenuContent: View {
         case .level(let level): "Keychron battery: \(level)%"
         case .disconnected: "Keyboard not connected"
         case .needsPermission: "Input Monitoring permission required"
+        case .readFailed: "Connected, but battery could not be read"
         }
     }
 }
